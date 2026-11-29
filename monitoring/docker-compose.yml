@@ -17,7 +17,11 @@ services:
     ports:
       - "3001:3000"
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      # Password comes from monitoring/.env (git-ignored). Compose refuses to start without it.
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?Create monitoring/.env with GRAFANA_ADMIN_PASSWORD}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - grafana-data:/var/lib/grafana
     depends_on:
       - prometheus
     networks:
@@ -26,3 +30,6 @@ services:
 networks:
   monitoring:
     driver: bridge
+
+volumes:
+  grafana-data:
