@@ -42,14 +42,16 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // "/error" must be public: Spring renders error responses (400, 409, 404...) through it,
                 // otherwise a client without a token would see 401 instead of the real error.
-                .requestMatchers("/", "/error", "/api/auth/**").permitAll()
+                .requestMatchers("/", "/index.html", "/style.css", "/app.js", "/error", "/api/auth/**").permitAll()
                 // Lab setup: Prometheus scrapes without credentials.
                 // In production, put the actuator on a separate internal port or protect it.
                 .requestMatchers("/actuator/health/**", "/actuator/info", "/actuator/prometheus").permitAll()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()))
             .headers(headers -> headers
-                .contentSecurityPolicy(csp -> csp.policyDirectives("default-src 'none'; frame-ancestors 'none'")));
+                .contentSecurityPolicy(csp -> csp.policyDirectives("default-src 'none'; script-src 'self'; style-src 'self'; "
+                    + "img-src 'self' data:; connect-src 'self'; form-action 'self'; "
+                    + "base-uri 'none'; frame-ancestors 'none'")));
         return http.build();
     }
 
