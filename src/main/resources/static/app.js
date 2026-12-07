@@ -21,12 +21,14 @@
   function showAuth() {
     $('auth').classList.remove('hidden');
     $('app').classList.add('hidden');
+    $('hearts').classList.remove('hidden');
   }
 
   function showApp() {
     $('who').textContent = user;
     $('auth').classList.add('hidden');
     $('app').classList.remove('hidden');
+    $('hearts').classList.add('hidden');
     loadTasks();
   }
 
