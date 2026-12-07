@@ -21,15 +21,13 @@
   function showAuth() {
     $('auth').classList.remove('hidden');
     $('app').classList.add('hidden');
-    $('hearts').classList.remove('hidden');
   }
 
   function showApp() {
     $('who').textContent = user;
     $('auth').classList.add('hidden');
     $('app').classList.remove('hidden');
-    $('hearts').classList.add('hidden');
-    loadTasks();
+    void loadTasks();
   }
 
   function logout(text) {
@@ -141,20 +139,20 @@
     if (!res.ok) { say('The task could not be saved.'); return; }
     $('task-form').reset();
     say('Saved ✓', true);
-    loadTasks();
+    void loadTasks();
   }
 
   async function toggle(task, done) {
     const res = await api('/api/tasks/' + task.id, 'PUT',
       { title: task.title, description: task.description || '', done });
     if (!res.ok) say('Could not update the task.');
-    loadTasks();
+    void loadTasks();
   }
 
   async function remove(id) {
     const res = await api('/api/tasks/' + id, 'DELETE');
     if (!res.ok) say('Could not delete the task.');
-    loadTasks();
+    void loadTasks();
   }
 
   // ---------- floating hearts ----------
@@ -186,6 +184,6 @@
   $('logout').addEventListener('click', () => logout('See you soon, Habibi ❤'));
 
   hearts();
-  checkStatus();
+  void checkStatus();
   if (token && user) showApp(); else showAuth();
 })();
