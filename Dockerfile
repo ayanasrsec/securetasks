@@ -6,10 +6,13 @@ RUN mvn -q clean package -DskipTests
 
 FROM eclipse-temurin:21-jre-noble
 WORKDIR /app
-# Install the latest security fixes for the OS packages (openssl, busybox...) that
-# were released after the base image was built. This is what clears Trivy's OS findings.
-RUN apk upgrade --no-cache \
-    && addgroup -S app && adduser -S app -G app
+# Ubuntu base: install the latest security fixes for OS packages released after the
+# base image was built, then create an unprivileged user to run the app.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system app \
+    && useradd --system --gid app --no-create-home --shell /usr/sbin/nologin app
 COPY --from=build /app/target/*.jar app.jar
 USER app
 EXPOSE 8080
