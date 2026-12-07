@@ -29,6 +29,9 @@ public class SecurityConfig {
 
     private static final Logger LOG = LoggerFactory.getLogger(SecurityConfig.class);
 
+    // One shared generator (creating a new SecureRandom on every call is wasteful and flagged by Sonar)
+    private static final SecureRandom RANDOM = new SecureRandom();
+
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
@@ -66,7 +69,7 @@ public class SecurityConfig {
         if (secret == null || secret.isBlank()) {
             LOG.warn("JWT_SECRET is not set: using a random key (tokens will not survive a restart)");
             keyBytes = new byte[32];
-            new SecureRandom().nextBytes(keyBytes);
+            RANDOM.nextBytes(keyBytes);
         } else {
             keyBytes = secret.getBytes(StandardCharsets.UTF_8);
             if (keyBytes.length < 32) {

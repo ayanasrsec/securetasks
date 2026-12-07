@@ -4,7 +4,7 @@ COPY pom.xml .
 COPY src ./src
 RUN mvn -q clean package -DskipTests
 
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:21-jre-noble
 WORKDIR /app
 # Install the latest security fixes for the OS packages (openssl, busybox...) that
 # were released after the base image was built. This is what clears Trivy's OS findings.
