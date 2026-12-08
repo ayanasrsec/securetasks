@@ -190,6 +190,8 @@ jobs:
           ignore-unfixed: true
 
       # ---------- 8. Publish ----------
+              # ---------- 8. Publish ----------
+
       - name: Push Docker image
         run: |
           docker push "$IMAGE_SHA"
